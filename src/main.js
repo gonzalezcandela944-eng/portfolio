@@ -1,8 +1,8 @@
 import gsap from 'gsap'
 import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
 import { createStage } from './stage.js'
 import { works } from './works.js'
+import './notice.js'
 
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
@@ -10,17 +10,6 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const lite = matchMedia('(max-width: 800px), (pointer: coarse)').matches
 const root = document.documentElement
 history.scrollRestoration = 'manual'
-
-/* works grid */
-const grid = $('#w-grid')
-for (const w of works) {
-  const b = document.createElement('button')
-  b.className = 'work'
-  b.dataset.open = w.id
-  b.style.cssText = `--x:${w.x}%;--y:${w.y}vw;--w:${w.w}%;--r:${1 / w.r}`
-  b.innerHTML = `<img class="gl-img" loading="lazy" src="./${w.cover}" alt="" data-depth="${(w.x % 3) * 0.5}"><span><b>${w.title}</b><i>${w.kind}</i></span>`
-  grid.append(b)
-}
 
 const lenis = reduced ? null : new Lenis({ lerp: 0.1 })
 const goTo = (el) => (lenis ? lenis.scrollTo(el, { immediate: true, force: true }) : el.scrollIntoView())
@@ -53,6 +42,7 @@ function toggleMenu(open) {
   menuBtn.setAttribute('aria-expanded', open)
   $('span', menuBtn).textContent = open ? 'Cerrar' : 'Menú'
   $('main').inert = open
+  const notice = $('.notice'); if (notice) notice.inert = open
   setPhoto(current)
   if (open) header.classList.remove('away')
   open ? lenis?.stop() : lenis?.start()
