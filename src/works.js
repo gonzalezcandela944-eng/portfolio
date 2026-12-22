@@ -1,11 +1,11 @@
 const v = (...n) => n.map((x) => `v${String(x).padStart(2, '0')}`)
 // x / y / w place each piece on the desktop grid (percent, vw, percent)
 export const works = [
-  { id: 'verzi', title: 'Verzi Estética', kind: 'Reposicionamiento y estrategia', cover: 'video/v02.webp', loop: 'v02', x: 4, y: 0, w: 20, r: 1.35,
-    text: ['La marca comunicaba "servicios de uñas" y necesitaba vender una experiencia de bienestar, salud y confianza para un público exigente.', 'Hice la auditoría del perfil, los pilares de contenido, el calendario mensual, la identidad visual y la optimización de Google Business. También produje videos UGC mensuales para humanizar la marca y sumar consultas por WhatsApp.'],
+  { id: 'verzi', title: 'Verzi Estética', kind: 'Reposicionamiento y estrategia', cover: 'img/verzi.webp', x: 4, y: 0, w: 20, r: 1,
+    text: ['La marca comunicaba "servicios de uñas" y necesitaba vender una experiencia de bienestar, salud y confianza para un público exigente.', 'Realicé la auditoría y el análisis del perfil, los pilares de contenido, el calendario mensual, una identidad visual y la optimización de Google Business. Además, realizamos la producción de vídeos UGC estratégicos para humanizar la marca y aumentar las consultas por WhatsApp.'],
     images: ['verzi', 'verzi2', 'feed', 'feed2', 'servicios', 'turnos', 'nails2'], videos: v(1, 2) },
   { id: 'propatas', title: 'Propatas', kind: 'Contenido y voluntariado', cover: 'img/dog.webp', x: 52, y: 3, w: 38, r: 0.72,
-    text: ['Una organización de Rosario dedicada al rescate y bienestar animal. El desafío es dar visibilidad al refugio, fomentar adopciones y sumar colaboraciones sin perder sensibilidad.', 'Produzco, grabo y edito sus videos. Ser voluntaria en las tareas diarias me permite contar cómo funciona desde adentro.'],
+    text: ['Una organización de Rosario dedicada al rescate y bienestar animal. El desafío es dar visibilidad a la protectora, fomentar adopciones y sumar colaboraciones a través de contenido empático, dinámico y real.', 'Produzco, grabo y edito sus videos, además de administrar sus redes sociales. Ser voluntaria en las tareas diarias me permite contar cómo funciona desde adentro.'],
     images: ['dog', 'propatas'], videos: v(4, 5) },
   { id: 'lecturas', title: 'Lecturas Colectivas', kind: 'Edición académica y UGC', cover: 'video/v03.webp', loop: 'v03', x: 30, y: 26, w: 17, r: 1.4,
     text: ['La revista de la carrera de Letras de la Universidad Nacional de Rosario necesitaba llegar a redes sin perder rigor.', 'Corregí un texto de ficción con estándares académicos y produje el video promocional completo: guion, grabación, edición y difusión.'],
