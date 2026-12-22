@@ -91,7 +91,7 @@ html:not(.gl) .hero .pin{background:var(--bg)}
 /* results */
 .results{padding:10vh 0 16vh;overflow:clip}.results>h2{padding:0 var(--pad)}
 .marquee{display:grid;gap:44px}.row{display:flex;width:max-content;animation:mq 60s linear infinite}.row:nth-child(2){animation-direction:reverse}.row>div{display:flex;align-items:center;gap:80px;padding-right:80px}
-.row img{height:auto;width:auto;max-height:50px;max-width:130px;opacity:.5;transition:opacity .3s}.row img:hover{opacity:1}@keyframes mq{to{transform:translateX(-50%)}}
+.row{min-height:50px}.row img{height:auto;width:auto;max-height:50px;max-width:130px;opacity:.5;transition:opacity .3s}.row img:hover{opacity:1}@keyframes mq{to{transform:translateX(-50%)}}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--pad);padding:14vh var(--pad) 12vh}
 .nums p:last-child{font:500 13px/1.5 var(--mono);color:var(--mid);max-width:24ch;margin-top:16px}
 .n{display:flex;font-weight:800;font-size:clamp(56px,7.4vw,96px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}.n i,.n em{font-style:normal}.n em{color:#8b8b87}
@@ -118,7 +118,7 @@ dialog[open]{animation:up .8s var(--out)}@keyframes up{from{clip-path:inset(100%
 .photos figure{width:calc(var(--w)*1.1)}
 #w-grid{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:34px 14px;align-items:start}.work{position:static;width:auto}.work:nth-child(3n+2){grid-column:1/-1}.work span{flex-direction:column;gap:2px}.work span i{text-align:left}#w-title{display:none}
 .cards{gap:16vh}.card{grid-template-columns:40% 1fr;gap:16px;margin:0!important}.card .media{aspect-ratio:3/4.6}.card h3{font-size:23px;margin-bottom:10px}.card p{font-size:15px;line-height:1.42}
-.nums{grid-template-columns:1fr 1fr;gap:44px 16px;padding-block:10vh}.quotes{grid-template-columns:1fr;gap:44px}.row>div{gap:52px;padding-right:52px}.row img{max-width:100px;max-height:40px}
+.nums{grid-template-columns:1fr 1fr;gap:44px 16px;padding-block:10vh}.quotes{grid-template-columns:1fr;gap:44px}.row>div{gap:52px;padding-right:52px}.row{min-height:40px}.row img{max-width:100px;max-height:40px}
 .p-media{columns:2 130px;column-gap:10px}.p-media>*{margin-bottom:10px}.mail{font-size:5vw}}
 @media(max-width:800px) and (orientation:portrait){.hero .name{font-size:23.6vw;top:56%}.hero .name span{display:block}.hero .portrait{height:78%}.hero .cut{mask-size:auto 78%}}
 @media(max-width:800px),(max-height:480px){.h-role{right:auto;left:var(--pad);bottom:auto;top:88px}.h-place{bottom:auto;top:88px;text-align:right}.h-scroll{display:none}}
