@@ -18,7 +18,7 @@ for (const w of works) {
   b.className = 'work'
   b.dataset.open = w.id
   b.style.cssText = `--x:${w.x}%;--y:${w.y}vw;--w:${w.w}%;--r:${1 / w.r}`
-  b.innerHTML = `<img class="gl-img" src="./${w.cover}" alt="" data-depth="${(w.x % 3) * 0.5}"><span><b>${w.title}</b><i>${w.kind}</i></span>`
+  b.innerHTML = `<img class="gl-img" loading="lazy" src="./${w.cover}" alt="" data-depth="${(w.x % 3) * 0.5}"><span><b>${w.title}</b><i>${w.kind}</i></span>`
   grid.append(b)
 }
 
@@ -44,7 +44,10 @@ $$('a,button').forEach((el) => el.addEventListener('pointerenter', () => tick())
 const menu = $('#menu'), menuBtn = $('#menu-btn')
 const setPhoto = (id) => $$('.m-photo img').forEach((i) => i.classList.toggle('on', i.dataset.for === id))
 let current = 'inicio'
+// the menu photos stay out of the first load
+const loadMenu = () => $$('.m-photo img[data-src]').forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src') })
 function toggleMenu(open) {
+  loadMenu()
   menu.classList.toggle('open', open)
   menu.inert = !open
   menuBtn.setAttribute('aria-expanded', open)
@@ -73,20 +76,27 @@ const dialog = $('#project')
 function openProject(id) {
   const w = works.find((x) => x.id === id)
   $('.p-body').innerHTML = `<h2 id="p-title">${w.title}</h2><p class="p-kind">${w.kind}</p><div class="p-text">${w.text.map((t) => `<p>${t}</p>`).join('')}</div><div class="p-media">${
-    w.videos.map((v) => `<video src="./video/${v}.mp4" poster="./video/${v}.jpg" controls playsinline preload="none"></video>`).join('')}${
-    w.images.map((i) => `<img src="./img/${i}.jpg" alt="${w.title}" loading="lazy">`).join('')}</div>`
+    w.videos.map((v) => `<video src="./video/${v}.mp4" poster="./video/${v}.webp" controls playsinline preload="none"></video>`).join('')}${
+    w.images.map((i) => `<img src="./img/${i}.webp" alt="${w.title}" loading="lazy">`).join('')}</div>`
   dialog.showModal(); dialog.scrollTop = 0
   lenis?.stop()
 }
 dialog.setAttribute('data-lenis-prevent', '')
 $('.close').onclick = () => dialog.close()
-dialog.addEventListener('close', () => { $('.p-body').innerHTML = ''; lenis?.start() })
+// the event arrives late: ignore it when another project is already open
+dialog.addEventListener('close', () => { if (dialog.open) return; $('.p-body').innerHTML = ''; lenis?.start() })
 dialog.addEventListener('play', (e) => $$('video', dialog).forEach((v) => v !== e.target && v.pause()), true)
 $$('[data-open]').forEach((b) => (b.onclick = () => openProject(b.dataset.open)))
 
 /* play inline videos only while visible */
 const vio = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => (isIntersecting && !reduced ? target.play().catch(() => {}) : target.pause())))
 $$('main video').forEach((v) => vio.observe(v))
+const pio = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
+  if (!isIntersecting) return
+  pio.unobserve(target)
+  target.poster = target.dataset.poster
+}), { rootMargin: '150% 0px' })
+$$('main video[data-poster]').forEach((v) => pio.observe(v))
 
 /* rolling counters */
 const nio = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
@@ -126,7 +136,7 @@ onScroll()
 let stage = null
 if (!reduced) {
   try {
-    stage = await createStage($('#gl'), { hero, lite })
+    stage = await createStage($('#gl'), { hero, lite, photo: $('.portrait') })
     const before = statement.offsetTop
     root.classList.add('gl')
     // late WebGL shortens the page above the statement: keep a reader who is already past it in place
@@ -140,6 +150,7 @@ if (!reduced) {
 }
 
 root.classList.remove('wait')
+setTimeout(loadMenu, 4000)
 
 /* hovered project: giant title in, everything else fades */
 const worksEl = $('.works'), title = $('#w-title')

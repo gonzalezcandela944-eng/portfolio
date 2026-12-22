@@ -5,10 +5,19 @@ const DIST = 1200
 const INK = new THREE.Color().setHex(0x0b0a0a, THREE.LinearSRGBColorSpace)
 const loader = new THREE.TextureLoader()
 const clamp = THREE.MathUtils.clamp
+// reuse the image the page already downloads; lazy ones resolve when the reader gets near them
+const fromImg = async (img) => {
+  if (!img.naturalWidth) await new Promise((ok, no) => { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', no, { once: true }) })
+  await img.decode()
+  const t = new THREE.Texture(img)
+  t.colorSpace = THREE.NoColorSpace
+  t.needsUpdate = true
+  return t
+}
 const load = (url) => loader.loadAsync(url).then((t) => { t.colorSpace = THREE.NoColorSpace; return t })
 
 /** Fixed WebGL stage. World units are CSS pixels, so meshes line up with DOM rects at z = 0. */
-export async function createStage(canvas, { hero, lite }) {
+export async function createStage(canvas, { hero, lite, photo }) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.5 : 2))
   const scene = new THREE.Scene()
@@ -21,7 +30,7 @@ export async function createStage(canvas, { hero, lite }) {
   const shared = { uTime: { value: 0 }, uVel: { value: 0 }, uMouse: { value: new THREE.Vector2(1e5, 1e5) }, uPush: { value: push } }
 
   /* ---------- portrait ---------- */
-  const [face, depth] = await Promise.all([load('./img/portrait.webp'), load('./img/portrait-depth.jpg')])
+  const [face, depth] = await Promise.all([fromImg(photo), load('./img/portrait-depth.jpg')])
   face.premultiplyAlpha = true
   face.generateMipmaps = true
   face.minFilter = THREE.LinearMipmapLinearFilter
@@ -129,11 +138,11 @@ export async function createStage(canvas, { hero, lite }) {
   const planes = []
   const planeGeo = new THREE.PlaneGeometry(1, 1, 24, 24)
   async function addPlane(img, { loop } = {}) {
-    const t = await load(img.getAttribute('src'))
+    const t = await fromImg(img)
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthTest: false,
       uniforms: { uTime: shared.uTime, uVel: shared.uVel, uMap: { value: t }, uVid: { value: t }, uUseVid: { value: 0 }, uHover: { value: 0 }, uFade: { value: 1 }, uShow: { value: 0 },
-        uAt: { value: new THREE.Vector2(0.5, 0.5) }, uBox: { value: 1 }, uTexR: { value: t.image.width / t.image.height }, uVidR: { value: 9 / 16 }, uH: { value: 1 } },
+        uAt: { value: new THREE.Vector2(0.5, 0.5) }, uBox: { value: 1 }, uTexR: { value: img.naturalWidth / img.naturalHeight }, uVidR: { value: 9 / 16 }, uH: { value: 1 } },
       vertexShader: `uniform float uTime,uVel,uHover,uH;uniform vec2 uAt;varying vec2 vUv;
         void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);float y=w.y/uH;
         w.z-=uVel*(y*y*4.)*420.;w.z+=sin(uv.x*3.1416)*uVel*70.;
@@ -199,7 +208,7 @@ export async function createStage(canvas, { hero, lite }) {
     camera.aspect = W / H
     camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(H / 2 / DIST))
     camera.updateProjectionMatrix()
-    const ph = H * (tall() ? 0.74 : 0.9), pw = (ph * face.image.width) / face.image.height
+    const ph = H * (tall() ? 0.74 : 0.9), pw = (ph * photo.naturalWidth) / photo.naturalHeight
     portrait.userData = { w: pw, h: ph }
     layoutName()
   }

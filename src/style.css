@@ -50,7 +50,7 @@ header:has([aria-expanded=true]) .logo{color:#f1f1ef}
 .gl .hero .portrait,.gl .hero h1,.gl .hero .cut,.wait .hero .portrait,.wait .hero h1,.wait .hero .cut{opacity:0}
 html:not(.gl) .hero .pin{background:var(--bg)}
 /* static layout: a light copy of the name, masked by the portrait */
-.hero .cut{position:absolute;inset:0;color:#f1f1ef;mask:url(/img/portrait.webp) 50% 100%/auto 88% no-repeat}
+.hero .cut{position:absolute;inset:0;color:#f1f1ef;mask:url(/img/portrait.webp) 50% 100%/auto 88% no-repeat}:is(.gl,.wait) .hero .cut{display:none}
 .hero .pin>p{position:absolute;font:500 12px/1.5 var(--mono);text-transform:uppercase;transition:opacity .4s}.hero.moving .pin>p{opacity:0}
 .h-role{right:calc(var(--pad) + 13vw);bottom:20%}.h-place{right:var(--pad);bottom:20%}.h-scroll{left:var(--pad);bottom:28px}
 .statement{height:260vh;background:var(--ink);color:#f1f1ef;position:relative}
