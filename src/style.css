@@ -63,7 +63,7 @@ html:not(.gl) .hero .pin{background:var(--bg)}
 .statement p{position:relative;font-weight:700;font-size:clamp(30px,4.6vw,74px);letter-spacing:-.04em;line-height:1.08;text-align:center;max-width:17em;text-wrap:balance}
 .statement span{opacity:.2}.statement .it,.contact em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em;font-size:1.08em}
 /* about */
-.about{display:grid;grid-template-columns:1fr 34%;gap:5vw;padding:16vh var(--pad) 18vh}
+.about{display:grid;grid-template-columns:1fr;padding:16vh var(--pad) 18vh}
 .photos{position:relative;height:150vw;max-height:2600px}
 .photos figure{position:absolute;left:var(--x);top:var(--y);width:var(--w)}
 .photos img{width:100%;filter:grayscale(1)}figcaption{font:500 12px var(--mono);color:var(--mid);padding-top:10px}
@@ -115,7 +115,7 @@ dialog[open]{animation:up .8s var(--out)}@keyframes up{from{clip-path:inset(100%
 .side span,.side #count{display:none}.pill{height:44px}
 #menu{grid-template-columns:1fr;grid-template-rows:34% 1fr}.m-list{padding-top:28px;justify-content:flex-start}.m-photo img{object-position:50% 30%}.m-list li a{font-size:min(13vw,7.6vh)}.m-foot{margin-top:3vh}header:has([aria-expanded=true]) .side{color:#f1f1ef}
 .logo{min-width:44px;padding:12px 0}#sound{min-width:44px;justify-content:flex-end}.m-list{padding-bottom:calc(24px + var(--bar))}.m-foot a{padding:12px 0}.mail{position:relative}.mail::after{content:'';position:absolute;inset:-9px 0}
-.about{grid-template-columns:1fr;padding-top:12vh}.bio{order:-1}.bio>div{position:static}.photos{height:190vw}
+.about{grid-template-columns:1fr;padding-top:12vh}.bio{order:0}.bio>div{position:static}.photos{height:190vw}
 .photos figure{width:calc(var(--w)*1.1)}
 #w-grid{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:34px 14px;align-items:start}.work{position:static;width:auto}.work:nth-child(3n+2){grid-column:1/-1}.work span{flex-direction:column;gap:2px}.work span i{text-align:left}#w-title{display:none}
 .cards{gap:16vh}.card{grid-template-columns:40% 1fr;gap:16px;margin:0!important}.card .media{aspect-ratio:3/4.6}.card h3{font-size:23px;margin-bottom:10px}.card p{font-size:15px;line-height:1.42}
